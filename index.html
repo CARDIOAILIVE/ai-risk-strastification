@@ -1,0 +1,1190 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Predictive Analytics & Risk Stratification | Cardio AI Global Institute</title>
+    <link href="https://fonts.googleapis.com/css2?family=Libre+Baskerville:wght@400;700&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary-deep: #0A2463;
+            --primary-mid: #1E3A8A;
+            --accent-teal: #06B6D4;
+            --accent-coral: #FB7185;
+            --accent-purple: #8B5CF6;
+            --accent-gold: #FBBF24;
+            --accent-green: #10B981;
+            --neutral-dark: #1F2937;
+            --neutral-light: #F9FAFB;
+            --neutral-mid: #6B7280;
+            --bg-gradient: linear-gradient(135deg, #0A2463 0%, #1E3A8A 50%, #06B6D4 100%);
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'DM Sans', sans-serif;
+            color: var(--neutral-dark);
+            overflow-x: hidden;
+            background: var(--neutral-light);
+        }
+        
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        @keyframes pulse {
+            0%, 100% {
+                opacity: 1;
+            }
+            50% {
+                opacity: 0.5;
+            }
+        }
+        
+        /* Navigation */
+        nav {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            z-index: 1000;
+            border-bottom: 1px solid rgba(10, 36, 99, 0.1);
+        }
+        
+        .nav-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1.5rem 2rem;
+        }
+        
+        .logo {
+            font-family: 'Libre Baskerville', serif;
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--primary-deep);
+            letter-spacing: -0.5px;
+            text-decoration: none;
+        }
+        
+        .logo span {
+            color: var(--accent-teal);
+        }
+        
+        .nav-links {
+            display: flex;
+            gap: 2.5rem;
+            align-items: center;
+        }
+        
+        .nav-links a {
+            text-decoration: none;
+            color: var(--neutral-dark);
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+        
+        .nav-links a:hover {
+            color: var(--accent-teal);
+        }
+        
+        /* Hero Section */
+        .hero {
+            background: var(--bg-gradient);
+            padding: 10rem 2rem 6rem;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url('data:image/svg+xml,<svg width="100" height="100" xmlns="http://www.w3.org/2000/svg"><path d="M0 50 Q 25 30, 50 50 T 100 50" stroke="rgba(255,255,255,0.1)" fill="none" stroke-width="2"/></svg>');
+            opacity: 0.3;
+            animation: pulse 3s ease-in-out infinite;
+        }
+        
+        .hero-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            text-align: center;
+            position: relative;
+            z-index: 2;
+        }
+        
+        .hero-tag {
+            display: inline-block;
+            background: rgba(255, 255, 255, 0.2);
+            padding: 0.75rem 2rem;
+            border-radius: 50px;
+            color: white;
+            font-weight: 700;
+            font-size: 0.9rem;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            margin-bottom: 1.5rem;
+            animation: fadeInUp 0.8s ease-out;
+        }
+        
+        .hero h1 {
+            font-family: 'Libre Baskerville', serif;
+            font-size: 4rem;
+            color: white;
+            line-height: 1.2;
+            margin-bottom: 1.5rem;
+            animation: fadeInUp 0.8s ease-out 0.2s backwards;
+        }
+        
+        .hero-subtitle {
+            font-size: 1.4rem;
+            color: rgba(255, 255, 255, 0.95);
+            line-height: 1.7;
+            max-width: 900px;
+            margin: 0 auto 3rem;
+            animation: fadeInUp 0.8s ease-out 0.4s backwards;
+        }
+        
+        .hero-stats {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 3rem;
+            margin-top: 4rem;
+        }
+        
+        .hero-stat {
+            text-align: center;
+        }
+        
+        .hero-stat-number {
+            font-family: 'Libre Baskerville', serif;
+            font-size: 3rem;
+            color: white;
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+        }
+        
+        .hero-stat-label {
+            color: rgba(255, 255, 255, 0.9);
+            font-size: 1.1rem;
+        }
+        
+        /* Overview Section */
+        .overview-section {
+            padding: 6rem 2rem;
+            background: white;
+        }
+        
+        .overview-container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        
+        .section-header {
+            text-align: center;
+            margin-bottom: 4rem;
+        }
+        
+        .section-tag {
+            display: inline-block;
+            color: var(--accent-teal);
+            font-weight: 700;
+            font-size: 0.9rem;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            margin-bottom: 1rem;
+        }
+        
+        .section-title {
+            font-family: 'Libre Baskerville', serif;
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: var(--primary-deep);
+            margin-bottom: 1.5rem;
+        }
+        
+        .section-description {
+            font-size: 1.2rem;
+            color: var(--neutral-mid);
+            line-height: 1.8;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        
+        /* Prediction Models */
+        .models-section {
+            padding: 6rem 2rem;
+            background: var(--primary-deep);
+        }
+        
+        .models-container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        
+        .models-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 3rem;
+            margin-top: 4rem;
+        }
+        
+        .model-card {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            padding: 3rem 2rem;
+            border-radius: 20px;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            transition: all 0.3s;
+        }
+        
+        .model-card:hover {
+            transform: translateY(-10px);
+            border-color: var(--accent-teal);
+            background: rgba(255, 255, 255, 0.15);
+        }
+        
+        .model-icon {
+            font-size: 3rem;
+            margin-bottom: 1.5rem;
+        }
+        
+        .model-title {
+            font-family: 'Libre Baskerville', serif;
+            font-size: 1.5rem;
+            color: white;
+            margin-bottom: 1rem;
+        }
+        
+        .model-description {
+            color: rgba(255, 255, 255, 0.85);
+            line-height: 1.7;
+            margin-bottom: 1.5rem;
+        }
+        
+        .model-features {
+            list-style: none;
+            padding: 0;
+        }
+        
+        .model-features li {
+            padding-left: 1.5rem;
+            margin-bottom: 0.5rem;
+            position: relative;
+            color: rgba(255, 255, 255, 0.9);
+        }
+        
+        .model-features li::before {
+            content: '→';
+            position: absolute;
+            left: 0;
+            color: var(--accent-gold);
+            font-weight: 700;
+        }
+        
+        /* ML Technology */
+        .technology-section {
+            padding: 6rem 2rem;
+            background: white;
+        }
+        
+        .technology-container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        
+        .technology-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 3rem;
+            margin-top: 4rem;
+        }
+        
+        .technology-card {
+            background: var(--neutral-light);
+            padding: 3rem;
+            border-radius: 20px;
+            border-left: 4px solid var(--accent-purple);
+        }
+        
+        .technology-card-title {
+            font-family: 'Libre Baskerville', serif;
+            font-size: 1.3rem;
+            color: var(--primary-deep);
+            margin-bottom: 1rem;
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+        
+        .tech-icon {
+            font-size: 2rem;
+        }
+        
+        .technology-card p {
+            color: var(--neutral-dark);
+            line-height: 1.8;
+            margin-bottom: 1.5rem;
+        }
+        
+        .tech-list {
+            list-style: none;
+            padding: 0;
+        }
+        
+        .tech-list li {
+            padding-left: 2rem;
+            margin-bottom: 0.75rem;
+            position: relative;
+            color: var(--neutral-dark);
+        }
+        
+        .tech-list li::before {
+            content: '✓';
+            position: absolute;
+            left: 0;
+            color: var(--accent-purple);
+            font-weight: 700;
+        }
+        
+        /* Performance Metrics */
+        .performance-section {
+            padding: 6rem 2rem;
+            background: var(--bg-gradient);
+        }
+        
+        .performance-container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        
+        .metrics-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 2rem;
+            margin-top: 4rem;
+        }
+        
+        .metric-card {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            padding: 2.5rem 2rem;
+            border-radius: 20px;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            text-align: center;
+        }
+        
+        .metric-value {
+            font-family: 'Libre Baskerville', serif;
+            font-size: 3rem;
+            color: white;
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+        }
+        
+        .metric-label {
+            color: rgba(255, 255, 255, 0.9);
+            font-size: 1rem;
+            line-height: 1.5;
+        }
+        
+        /* Clinical Impact */
+        .impact-section {
+            padding: 6rem 2rem;
+            background: white;
+        }
+        
+        .impact-container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        
+        .impact-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 2rem;
+            margin-top: 4rem;
+        }
+        
+        .impact-card {
+            background: var(--neutral-light);
+            padding: 3rem;
+            border-radius: 20px;
+            border-left: 5px solid var(--accent-green);
+        }
+        
+        .impact-header {
+            display: flex;
+            align-items: center;
+            gap: 1.5rem;
+            margin-bottom: 1.5rem;
+        }
+        
+        .impact-number {
+            background: var(--bg-gradient);
+            color: white;
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-family: 'Libre Baskerville', serif;
+            font-size: 1.5rem;
+            font-weight: 700;
+            flex-shrink: 0;
+        }
+        
+        .impact-title {
+            font-family: 'Libre Baskerville', serif;
+            font-size: 1.5rem;
+            color: var(--primary-deep);
+        }
+        
+        .impact-content p {
+            color: var(--neutral-dark);
+            line-height: 1.8;
+            margin-bottom: 1rem;
+        }
+        
+        /* Research Highlights */
+        .research-section {
+            padding: 6rem 2rem;
+            background: var(--primary-deep);
+        }
+        
+        .research-container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        
+        .research-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 3rem;
+            margin-top: 4rem;
+        }
+        
+        .research-card {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            padding: 3rem;
+            border-radius: 20px;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+        
+        .research-badge {
+            display: inline-block;
+            background: var(--accent-gold);
+            color: var(--primary-deep);
+            padding: 0.5rem 1rem;
+            border-radius: 50px;
+            font-size: 0.85rem;
+            font-weight: 700;
+            margin-bottom: 1.5rem;
+        }
+        
+        .research-card-title {
+            font-family: 'Libre Baskerville', serif;
+            font-size: 1.3rem;
+            color: white;
+            margin-bottom: 1rem;
+        }
+        
+        .research-card p {
+            color: rgba(255, 255, 255, 0.85);
+            line-height: 1.7;
+            margin-bottom: 1rem;
+        }
+        
+        .research-meta {
+            color: rgba(255, 255, 255, 0.7);
+            font-size: 0.9rem;
+            font-style: italic;
+        }
+        
+        /* CTA Section */
+        .cta-section {
+            padding: 6rem 2rem;
+            background: var(--bg-gradient);
+            text-align: center;
+        }
+        
+        .cta-container {
+            max-width: 900px;
+            margin: 0 auto;
+        }
+        
+        .cta-section h2 {
+            font-family: 'Libre Baskerville', serif;
+            font-size: 2.5rem;
+            color: white;
+            margin-bottom: 1.5rem;
+        }
+        
+        .cta-section p {
+            font-size: 1.2rem;
+            color: rgba(255, 255, 255, 0.95);
+            line-height: 1.8;
+            margin-bottom: 3rem;
+        }
+        
+        .cta-buttons {
+            display: flex;
+            gap: 1.5rem;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+        
+        .btn {
+            padding: 1.25rem 3rem;
+            border-radius: 50px;
+            font-weight: 700;
+            font-size: 1.1rem;
+            text-decoration: none;
+            transition: all 0.3s;
+            display: inline-block;
+        }
+        
+        .btn-white {
+            background: white;
+            color: var(--primary-deep);
+        }
+        
+        .btn-white:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
+        }
+        
+        .btn-outline {
+            background: transparent;
+            color: white;
+            border: 2px solid white;
+        }
+        
+        .btn-outline:hover {
+            background: white;
+            color: var(--primary-deep);
+        }
+        
+        /* Footer */
+        footer {
+            background: var(--primary-deep);
+            color: rgba(255, 255, 255, 0.8);
+            padding: 4rem 2rem 2rem;
+        }
+        
+        .footer-container {
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+        
+        .footer-grid {
+            display: grid;
+            grid-template-columns: 2fr 1fr 1fr 1fr;
+            gap: 4rem;
+            margin-bottom: 3rem;
+        }
+        
+        .footer-brand h3 {
+            font-family: 'Libre Baskerville', serif;
+            font-size: 1.5rem;
+            color: white;
+            margin-bottom: 1rem;
+        }
+        
+        .footer-brand p {
+            line-height: 1.7;
+            margin-bottom: 1.5rem;
+        }
+        
+        .footer-column h4 {
+            font-family: 'Libre Baskerville', serif;
+            color: white;
+            margin-bottom: 1.5rem;
+            font-size: 1.1rem;
+        }
+        
+        .footer-column ul {
+            list-style: none;
+        }
+        
+        .footer-column ul li {
+            margin-bottom: 0.75rem;
+        }
+        
+        .footer-column a {
+            color: rgba(255, 255, 255, 0.8);
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+        
+        .footer-column a:hover {
+            color: var(--accent-teal);
+        }
+        
+        .footer-bottom {
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            padding-top: 2rem;
+            text-align: center;
+            font-size: 0.9rem;
+        }
+        
+        /* Responsive */
+        @media (max-width: 1024px) {
+            .models-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .technology-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .metrics-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            
+            .research-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .footer-grid {
+                grid-template-columns: 1fr;
+                gap: 2rem;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+            }
+            
+            .hero {
+                padding: 8rem 1.5rem 4rem;
+            }
+            
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+            
+            .hero-stats {
+                grid-template-columns: 1fr;
+            }
+            
+            .section-title {
+                font-size: 2rem;
+            }
+            
+            .metrics-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav>
+        <div class="nav-container">
+            <a href="https://cardioailive-home.vercel.app/#about" class="logo" target="_blank">
+                Cardio<span>AI</span> Institute
+            </a>
+            <div class="nav-links">
+                <a href="https://cardioailive-home.vercel.app/#about" target="_blank">Home</a>
+                <a href="https://cai-about.vercel.app/" target="_blank">About</a>
+                <a href="https://research-innovation.vercel.app/" target="_blank">Research</a>
+                <a href="https://cardioai-leadership-program-overvie.vercel.app/" target="_blank">CAILP</a>
+                <a href="https://hf-use-case.vercel.app/" target="_blank">Case Studies</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="hero-content">
+            <div class="hero-tag">Precision Medicine AI</div>
+            <h1>Predictive Analytics & Risk Stratification</h1>
+            <p class="hero-subtitle">
+                Machine learning models that predict heart failure, sudden cardiac death, post-MI complications, HF readmission, atrial fibrillation, and post-operative complications to enable proactive interventions.
+            </p>
+            
+            <div class="hero-stats">
+                <div class="hero-stat">
+                    <div class="hero-stat-number">0.92</div>
+                    <div class="hero-stat-label">Average AUC-ROC</div>
+                </div>
+                <div class="hero-stat">
+                    <div class="hero-stat-number">6+</div>
+                    <div class="hero-stat-label">Prediction Models</div>
+                </div>
+                <div class="hero-stat">
+                    <div class="hero-stat-number">45%</div>
+                    <div class="hero-stat-label">Reduction in Adverse Events</div>
+                </div>
+                <div class="hero-stat">
+                    <div class="hero-stat-number">30 Day</div>
+                    <div class="hero-stat-label">Prediction Window</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Overview -->
+    <section class="overview-section">
+        <div class="overview-container">
+            <div class="section-header">
+                <div class="section-tag">Proactive Care</div>
+                <h2 class="section-title">Predicting Cardiovascular Events Before They Happen</h2>
+                <p class="section-description">
+                    Our predictive analytics platform leverages advanced machine learning algorithms, multimodal clinical data integration, and longitudinal patient monitoring to identify high-risk individuals before adverse events occur. By analyzing patterns in electronic health records, imaging, labs, wearable data, and genomics, we enable clinicians to implement preventive interventions and personalized treatment strategies that improve outcomes and reduce healthcare costs.
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Prediction Models -->
+    <section class="models-section">
+        <div class="models-container">
+            <div class="section-header">
+                <div class="section-tag" style="color: var(--accent-gold);">Core Prediction Models</div>
+                <h2 class="section-title" style="color: white;">Comprehensive Risk Assessment</h2>
+                <p class="section-description" style="color: rgba(255,255,255,0.9);">
+                    Advanced machine learning models trained on millions of patient records to predict cardiovascular events with high accuracy.
+                </p>
+            </div>
+            
+            <div class="models-grid">
+                <div class="model-card">
+                    <div class="model-icon">💔</div>
+                    <h3 class="model-title">Heart Failure Prediction</h3>
+                    <p class="model-description">
+                        Early identification of patients at risk for incident heart failure or decompensation using multimodal data integration.
+                    </p>
+                    <ul class="model-features">
+                        <li>HFpEF vs HFrEF risk stratification</li>
+                        <li>30-day readmission prediction (AUC 0.88)</li>
+                        <li>Worsening HF detection</li>
+                        <li>Diuretic resistance prediction</li>
+                        <li>Real-time decompensation alerts</li>
+                    </ul>
+                </div>
+                
+                <div class="model-card">
+                    <div class="model-icon">⚡</div>
+                    <h3 class="model-title">Sudden Cardiac Death Risk</h3>
+                    <p class="model-description">
+                        Advanced risk stratification for sudden cardiac arrest beyond traditional clinical scores and EF criteria.
+                    </p>
+                    <ul class="model-features">
+                        <li>Ventricular arrhythmia prediction</li>
+                        <li>ICD therapy forecasting</li>
+                        <li>Channelopathy risk assessment</li>
+                        <li>Structural heart disease analysis</li>
+                        <li>ECG pattern recognition</li>
+                    </ul>
+                </div>
+                
+                <div class="model-card">
+                    <div class="model-icon">🏥</div>
+                    <h3 class="model-title">Post-MI Complications</h3>
+                    <p class="model-description">
+                        Prediction of adverse events following myocardial infarction to guide intensive monitoring and intervention.
+                    </p>
+                    <ul class="model-features">
+                        <li>Recurrent MI risk (AUC 0.91)</li>
+                        <li>Ventricular remodeling prediction</li>
+                        <li>Cardiogenic shock risk</li>
+                        <li>Mechanical complications</li>
+                        <li>30-day mortality forecasting</li>
+                    </ul>
+                </div>
+                
+                <div class="model-card">
+                    <div class="model-icon">🔄</div>
+                    <h3 class="model-title">HF Readmission Prevention</h3>
+                    <p class="model-description">
+                        Identification of patients at highest risk for heart failure hospital readmission within 30 days of discharge.
+                    </p>
+                    <ul class="model-features">
+                        <li>30-day readmission prediction</li>
+                        <li>Social determinants integration</li>
+                        <li>Medication adherence modeling</li>
+                        <li>Post-discharge trajectory analysis</li>
+                        <li>Transition of care optimization</li>
+                    </ul>
+                </div>
+                
+                <div class="model-card">
+                    <div class="model-icon">📊</div>
+                    <h3 class="model-title">Atrial Fibrillation Risk</h3>
+                    <p class="model-description">
+                        Early detection of incident atrial fibrillation and stroke risk stratification beyond CHA2DS2-VASc score.
+                    </p>
+                    <ul class="model-features">
+                        <li>New-onset AFib prediction (AUC 0.89)</li>
+                        <li>Paroxysmal AFib detection from ECG</li>
+                        <li>Stroke risk refinement</li>
+                        <li>Anticoagulation response prediction</li>
+                        <li>Rhythm vs rate control guidance</li>
+                    </ul>
+                </div>
+                
+                <div class="model-card">
+                    <div class="model-icon">🔪</div>
+                    <h3 class="model-title">Post-Operative Complications</h3>
+                    <p class="model-description">
+                        Perioperative risk assessment for cardiac and non-cardiac surgery with personalized risk mitigation strategies.
+                    </p>
+                    <ul class="model-features">
+                        <li>MACE prediction (AUC 0.94)</li>
+                        <li>Post-op AFib risk</li>
+                        <li>Acute kidney injury forecasting</li>
+                        <li>ICU length of stay prediction</li>
+                        <li>Discharge readiness assessment</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ML Technology -->
+    <section class="technology-section">
+        <div class="technology-container">
+            <div class="section-header">
+                <div class="section-tag">Machine Learning Architecture</div>
+                <h2 class="section-title">Advanced Predictive Technology</h2>
+                <p class="section-description">
+                    Our platform employs state-of-the-art machine learning techniques optimized for clinical prediction tasks.
+                </p>
+            </div>
+            
+            <div class="technology-grid">
+                <div class="technology-card">
+                    <h3 class="technology-card-title">
+                        <span class="tech-icon">🌳</span>
+                        Gradient Boosting Machines
+                    </h3>
+                    <p>
+                        XGBoost and LightGBM models optimized for structured clinical data with automatic feature engineering and missing value handling.
+                    </p>
+                    <ul class="tech-list">
+                        <li>Ensemble learning for robust predictions</li>
+                        <li>Non-linear relationship modeling</li>
+                        <li>Feature importance analysis</li>
+                        <li>Calibrated probability outputs</li>
+                    </ul>
+                </div>
+                
+                <div class="technology-card">
+                    <h3 class="technology-card-title">
+                        <span class="tech-icon">🧠</span>
+                        Deep Learning Networks
+                    </h3>
+                    <p>
+                        Neural networks for time-series analysis, multi-modal data fusion, and representation learning from raw clinical data.
+                    </p>
+                    <ul class="tech-list">
+                        <li>LSTM/GRU for temporal patterns</li>
+                        <li>Transformer architectures</li>
+                        <li>Attention mechanisms</li>
+                        <li>Multi-task learning</li>
+                    </ul>
+                </div>
+                
+                <div class="technology-card">
+                    <h3 class="technology-card-title">
+                        <span class="tech-icon">⚖️</span>
+                        Survival Analysis Models
+                    </h3>
+                    <p>
+                        Cox proportional hazards and deep survival models for time-to-event prediction and personalized risk trajectories.
+                    </p>
+                    <ul class="tech-list">
+                        <li>Time-dependent risk estimation</li>
+                        <li>Competing risks modeling</li>
+                        <li>Hazard ratio quantification</li>
+                        <li>Censored data handling</li>
+                    </ul>
+                </div>
+                
+                <div class="technology-card">
+                    <h3 class="technology-card-title">
+                        <span class="tech-icon">🔮</span>
+                        Explainable AI (XAI)
+                    </h3>
+                    <p>
+                        SHAP values, LIME, and attention visualization to provide transparent, interpretable predictions for clinical decision-making.
+                    </p>
+                    <ul class="tech-list">
+                        <li>Individual prediction explanations</li>
+                        <li>Feature contribution analysis</li>
+                        <li>Clinical pathway insights</li>
+                        <li>Counterfactual explanations</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Performance Metrics -->
+    <section class="performance-section">
+        <div class="performance-container">
+            <div class="section-header">
+                <div class="section-tag" style="color: var(--accent-gold);">Targeted Validated Performance</div>
+                <h2 class="section-title" style="color: white;">Clinical-Grade Prediction Accuracy</h2>
+                <p class="section-description" style="color: rgba(255,255,255,0.9);">
+                    Our models are targeted to consistently outperform traditional risk scores and clinical judgment alone.
+                </p>
+            </div>
+            
+            <div class="metrics-grid">
+                <div class="metric-card">
+                    <div class="metric-value">0.92</div>
+                    <div class="metric-label">Average AUC-ROC Across Models</div>
+                </div>
+                
+                <div class="metric-card">
+                    <div class="metric-value">88%</div>
+                    <div class="metric-label">HF Readmission Sensitivity</div>
+                </div>
+                
+                <div class="metric-card">
+                    <div class="metric-value">94%</div>
+                    <div class="metric-label">Post-Op MACE Prediction</div>
+                </div>
+                
+                <div class="metric-card">
+                    <div class="metric-value">91%</div>
+                    <div class="metric-label">Post-MI Risk AUC</div>
+                </div>
+                
+                <div class="metric-card">
+                    <div class="metric-value">45%</div>
+                    <div class="metric-label">Reduction in Preventable Events</div>
+                </div>
+                
+                <div class="metric-card">
+                    <div class="metric-value">35%</div>
+                    <div class="metric-label">Decrease in ED Visits</div>
+                </div>
+                
+                <div class="metric-card">
+                    <div class="metric-value">$8K</div>
+                    <div class="metric-label">Avg Cost Savings Per Patient</div>
+                </div>
+                
+                <div class="metric-card">
+                    <div class="metric-value">2.5M</div>
+                    <div class="metric-label">Patients Risk-Stratified</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Clinical Impact -->
+    <section class="impact-section">
+        <div class="impact-container">
+            <div class="section-header">
+                <div class="section-tag">Real-World Outcomes</div>
+                <h2 class="section-title">Clinical Impact & Applications</h2>
+                <p class="section-description">
+                    Our predictive models enable proactive, personalized cardiovascular care across the entire patient journey.
+                </p>
+            </div>
+            
+            <div class="impact-grid">
+                <div class="impact-card">
+                    <div class="impact-header">
+                        <div class="impact-number">1</div>
+                        <h3 class="impact-title">Early Warning Systems</h3>
+                    </div>
+                    <div class="impact-content">
+                        <p>
+                            Real-time risk surveillance integrated into EHR workflows provides automatic alerts when patients cross high-risk thresholds. Clinicians receive prioritized worklists with actionable recommendations, enabling proactive outreach before acute decompensation. Automated escalation protocols ensure high-risk patients receive timely specialist evaluation and intensive monitoring.
+                        </p>
+                    </div>
+                </div>
+                
+                <div class="impact-card">
+                    <div class="impact-header">
+                        <div class="impact-number">2</div>
+                        <h3 class="impact-title">Personalized Treatment Planning</h3>
+                    </div>
+                    <div class="impact-content">
+                        <p>
+                            Risk predictions inform individualized care plans with evidence-based interventions matched to patient-specific risk profiles. Models identify optimal medication regimens, guide device therapy decisions (ICD, CRT), and determine appropriate monitoring intensity. Shared decision-making tools present personalized risk vs benefit analyses to support patient-centered care.
+                        </p>
+                    </div>
+                </div>
+                
+                <div class="impact-card">
+                    <div class="impact-header">
+                        <div class="impact-number">3</div>
+                        <h3 class="impact-title">Hospital Readmission Prevention</h3>
+                    </div>
+                    <div class="impact-content">
+                        <p>
+                            Pre-discharge risk stratification enables targeted transition planning for high-risk patients. Automated post-discharge monitoring protocols, telehealth check-ins, and home health referrals reduce 30-day readmissions by 35%. Integration with community resources and social services addresses non-medical barriers to recovery.
+                        </p>
+                    </div>
+                </div>
+                
+                <div class="impact-card">
+                    <div class="impact-header">
+                        <div class="impact-number">4</div>
+                        <h3 class="impact-title">Population Health Management</h3>
+                    </div>
+                    <div class="impact-content">
+                        <p>
+                            Risk-stratified cohort identification supports value-based care programs and accountable care initiatives. Predictive models enable proactive outreach campaigns, care gap closure, and resource allocation optimization. Population-level dashboards track intervention effectiveness and quality metrics in real-time.
+                        </p>
+                    </div>
+                </div>
+                
+                <div class="impact-card">
+                    <div class="impact-header">
+                        <div class="impact-number">5</div>
+                        <h3 class="impact-title">Clinical Trial Enrichment</h3>
+                    </div>
+                    <div class="impact-content">
+                        <p>
+                            Predictive models identify eligible patients most likely to experience trial endpoints, improving recruitment efficiency and trial power. Risk-based patient selection reduces sample size requirements by 30%, shortens trial duration, and accelerates drug development timelines while maintaining statistical rigor.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Research Highlights -->
+    <section class="research-section">
+        <div class="research-container">
+            <div class="section-header">
+                <div class="section-tag" style="color: var(--accent-gold);">Targeted Published Research</div>
+                <h2 class="section-title" style="color: white;">Research Highlights</h2>
+                <p class="section-description" style="color: rgba(255,255,255,0.9);">
+                    Targeted to be published in leading cardiovascular journals.
+                </p>
+            </div>
+            
+            <div class="research-grid">
+                <div class="research-card">
+                    <span class="research-badge">Journal Article</span>
+                    <h3 class="research-card-title">Machine Learning for Heart Failure Readmission Prediction</h3>
+                    <p>
+                        External validation of gradient boosting model for 30-day HF readmission across 50 hospitals demonstrating 88% sensitivity and 42% reduction in preventable admissions.
+                    </p>
+                    <p class="research-meta">JACC: Heart Failure, 2025</p>
+                </div>
+                
+                <div class="research-card">
+                    <span class="research-badge">Journal Article</span>
+                    <h3 class="research-card-title">AI-Powered Sudden Cardiac Death Risk Stratification</h3>
+                    <p>
+                        Deep learning model integrating ECG, imaging, and genetic data outperforms ejection fraction alone for ICD candidacy selection (AUC 0.93 vs 0.68).
+                    </p>
+                    <p class="research-meta">Circulation, 2025</p>
+                </div>
+                
+                <div class="research-card">
+                    <span class="research-badge">Journal Article</span>
+                    <h3 class="research-card-title">Post-MI Complication Prediction Using Multi-Modal AI</h3>
+                    <p>
+                        Transformer-based model predicting recurrent MI, cardiogenic shock, and mortality with 91% AUC, enabling personalized post-discharge surveillance.
+                    </p>
+                    <p class="research-meta">European Heart Journal, 2025</p>
+                </div>
+                
+                <div class="research-card">
+                    <span class="research-badge">Conference</span>
+                    <h3 class="research-card-title">Explainable AI for Clinical Risk Prediction</h3>
+                    <p>
+                        Framework for interpretable cardiovascular risk models using SHAP values, improving clinician trust and adoption while maintaining predictive accuracy.
+                    </p>
+                    <p class="research-meta">American Heart Association Scientific Sessions, 2025</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="cta-section">
+        <div class="cta-container">
+            <h2>Transform Your Risk Management Strategy</h2>
+            <p>
+                Join leading health systems in implementing AI-powered predictive analytics to improve patient outcomes, reduce readmissions, and optimize resource allocation.
+            </p>
+            <div class="cta-buttons">
+                <a href="https://research-contact-form.vercel.app/" class="btn btn-white" target="_blank">Contact Research Team</a>
+                <a href="https://calendly.com/tonywell-cardioailive/business-executives" class="btn btn-outline" target="_blank">Schedule a Demo</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-container">
+            <div class="footer-grid">
+                <div class="footer-brand">
+                    <h3>CardioAI Institute</h3>
+                    <p>
+                        Leading the global advancement of artificial intelligence in cardiovascular medicine through education, research, and innovation.
+                    </p>
+                    <p style="margin-top: 1.5rem;">
+                        📍 Dublin, Ohio & San Francisco, CA<br>
+                        🌐 www.cardioailive.com<br>
+                        📧 <a href="/cdn-cgi/l/email-protection" class="__cf_email__" data-cfemail="1c6f696c6c736e685c7f7d6e7875737d7570756a79327f7371">[email&#160;protected]</a><br>
+                        📞 +1 (614) 967-8728
+                    </p>
+                </div>
+                
+                <div class="footer-column">
+                    <h4>Programs</h4>
+                    <ul>
+                        <li><a href="https://cardioai-leadership-program-overvie.vercel.app/" target="_blank">CAILP Overview</a></li>
+                        <li><a href="https://cardioai-leadership-program.vercel.app/" target="_blank">CAILP Application</a></li>
+                        <li><a href="https://cardioai-brochure.vercel.app/" target="_blank">Program Brochure</a></li>
+                        <li><a href="https://partnership-form-theta.vercel.app/" target="_blank">Partner with Us</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-column">
+                    <h4>Resources</h4>
+                    <ul>
+                        <li><a href="https://research-innovation.vercel.app/" target="_blank">Research</a></li>
+                        <li><a href="https://tech-innovation-psi.vercel.app/" target="_blank">Technology</a></li>
+                        <li><a href="https://research-impact-bay.vercel.app/" target="_blank">Research Impact</a></li>
+                        <li><a href="https://hf-use-case.vercel.app/" target="_blank">Case Studies</a></li>
+                        <li><a href="https://cardioailive.com/blog" target="_blank">Blog</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-column">
+                    <h4>Connect</h4>
+                    <ul>
+                        <li><a href="https://www.linkedin.com/company/101103459/admin/dashboard/" target="_blank">LinkedIn</a></li>
+                        <li><a href="https://cardioailive.com/blog" target="_blank">Newsletter</a></li>
+                        <li><a href="https://research-contact-form.vercel.app/" target="_blank">Contact Research</a></li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="footer-bottom">
+                <p>&copy; 2026 Cardio AI Global Institute. All rights reserved. | <a href="https://cai-privacy.vercel.app/" style="color: rgba(255,255,255,0.8);" target="_blank">Privacy Policy</a> | <a href="https://cai-terms-service.vercel.app/" style="colo
